@@ -28,6 +28,6 @@ cd build
 cmake -G Ninja  -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DLLVM_ENABLE_PROJECTS="clang;lld;compiler-rt" -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi" -DLIBCXXABI_USE_LLVM_UNWINDER=OFF -DLLVM_ENABLE_RTTI=ON -DLLVM_ENABLE_EH=ON -DCMAKE_BUILD_TYPE=Release -DCLANG_DEFAULT_CXX_STDLIB=libc++ -DDEFAULT_SYSROOT=$(xcrun --show-sdk-path)  -DCMAKE_INSTALL_PREFIX=/Users/chenglong/workspace/Deps/llvm-project/install ../llvm
 ```
 
-3. Datasets
+## 3. Datasets
 
 [KernelBench]: triton-based, used in KernelLLM, https://github.com/ScalingIntelligence/KernelBench/tree/main
