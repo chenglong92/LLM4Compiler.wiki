@@ -10,7 +10,7 @@ The original Triton architecture is depicted in <a href="#fig:myimage">Figure 1<
 </figure>
 https://www.kapilsharma.dev/posts/deep-dive-into-triton-internals/
 
-## Installation Tutorial on Mac(CPU)
+## 2. Installation Tutorial on Mac(CPU)
 > Step 1: download triton-cpu
 ```bash
 git clone https://github.com/triton-lang/triton-cpu.git
@@ -27,3 +27,7 @@ export LLVM_HOME=$PWD
 cd build
 cmake -G Ninja  -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DLLVM_ENABLE_PROJECTS="clang;lld;compiler-rt" -DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi" -DLIBCXXABI_USE_LLVM_UNWINDER=OFF -DLLVM_ENABLE_RTTI=ON -DLLVM_ENABLE_EH=ON -DCMAKE_BUILD_TYPE=Release -DCLANG_DEFAULT_CXX_STDLIB=libc++ -DDEFAULT_SYSROOT=$(xcrun --show-sdk-path)  -DCMAKE_INSTALL_PREFIX=/Users/chenglong/workspace/Deps/llvm-project/install ../llvm
 ```
+
+3. Datasets
+
+[KernelBench]: triton-based, used in KernelLLM, https://github.com/ScalingIntelligence/KernelBench/tree/main
