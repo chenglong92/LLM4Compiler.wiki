@@ -31,3 +31,4 @@ cmake -G Ninja  -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/
 ## 3. Datasets
 
 [KernelBench]: triton-based, used in KernelLLM, https://github.com/ScalingIntelligence/KernelBench/tree/main
+[TritonBench]: https://github.com/thunlp/TritonBench
