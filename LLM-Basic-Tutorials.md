@@ -1,9 +1,9 @@
 ## 1. Using LLM on MacBook
-(1) install ```LM Studio```; 
-(2) load any prefered open-source LLM from Huggingface;
-(3) in a conda env, install ```openai```, and switch on the API server as below:
-![image](https://github.com/user-attachments/assets/5e11fb40-62c3-441c-b878-b7268d1d96de)
-(4) write a python script using ```openai``` as follows' example to launch a multi-round dialoguges:
+(1) install ```LM Studio```;  
+(2) load any prefered open-source LLM from Huggingface;  
+(3) in a conda env, install ```openai```, and switch on the API server as below:  
+![image](https://github.com/user-attachments/assets/5e11fb40-62c3-441c-b878-b7268d1d96de). 
+(4) write a python script using ```openai``` as follows' example to launch a multi-round dialoguges:  
 ```python
 from openai import OpenAI
 import json
