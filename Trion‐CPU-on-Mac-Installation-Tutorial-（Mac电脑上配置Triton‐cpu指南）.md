@@ -9,15 +9,9 @@ Hardware Overview:
 
   Model Name:	MacBook Pro
   Model Identifier:	Mac16,8
-  Model Number:	MX2J3ZP/A
   Chip:	Apple M4 Pro
   Total Number of Cores:	14 (10 performance and 4 efficiency)
   Memory:	24 GB
-  System Firmware Version:	11881.121.1
-  OS Loader Version:	11881.121.1
-  Serial Number (system):	HM3QMGD27K
-  Hardware UUID:	9D71090E-BB7C-542E-899A-EC7DF9726DF7
-  Provisioning UDID:	00006040-001428221EA0801C
   Activation Lock Status:	Enabled
 ```
 
@@ -41,7 +35,7 @@ Hardware Overview:
 > **【实测相关conda环境下相关软件版本】**：
 >
 > ```bash
-> # packages in environment at /Users/chenglong/miniconda3/envs/LLVM_MLIR_py310:
+> # packages in environment at LLVM_MLIR_py310:
 > #
 > # Name                    Version                   Build  Channel
 > blas                      1.0                    openblas  
@@ -121,7 +115,7 @@ cd llvm-project
 mkdir build
 mkdir install
 cd build
-cmake -G Ninja -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_ASSERTIONS=ON ../llvm -DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra;mlir;llvm;lld" -DLLVM_TARGETS_TO_BUILD="host;NVPTX;AMDGPU" -DCMAKE_INSTALL_PREFIX=/Users/chenglong/workspace/Deps/llvm-project-openEuler/install -DCMAKE_OSX_SYSROOT=$(xcrun --show-sdk-path)
+cmake -G Ninja -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_ASSERTIONS=ON ../llvm -DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra;mlir;llvm;lld" -DLLVM_TARGETS_TO_BUILD="host;NVPTX;AMDGPU" -DCMAKE_INSTALL_PREFIX=~/llvm-project-openEuler/install -DCMAKE_OSX_SYSROOT=$(xcrun --show-sdk-path)
 ninja -j10
 ninja -j10 install
 ```
@@ -141,7 +135,7 @@ source set_env.sh
 export SDKROOT=$(xcrun --show-sdk-path)
 
 # 如果手动编译安装 LLVM
-export LLVM_BUILD_DIR=/Users/chenglong/workspace/Deps/llvm-project-openEuler/install
+export LLVM_BUILD_DIR=~/llvm-project-openEuler/install
 export PATH=$LLVM_BUILD_DIR/bin:$PATH
 export LD_LIBRARY_PATH=$LLVM_BUILD_DIR/lib:$LD_LIBRARY_PATH
 ```
@@ -300,121 +294,6 @@ vector-add-performance (CPU_BLOCK_SIZE=128, GPU_BLOCK_SIZE=1024):
 14   67108864.0  27.263441          27.807701       30.306339               28.808269                      30.600089                          27.288115  205.581675
 15  134217728.0  24.149607          25.300762       27.516398               25.569391                      28.794880                          28.666752  227.691341
 ```
-
-
-
----
-
-### 2.2 ```Triton-cpu(Github) + LLVM-Project(github)```官方版本安装（亲测在```Mac``上会因为各种```Backend```原因导致失败，因此当前未走通，**暂时放弃**）
-
-#### 2.2.1 源码安装LLVM-Project (官网LLVM-Project)
-
-> **安装步骤**如下（注意当前Triton版本对LLVM的版本有一定要求，最好采用如下Triton-cpu中```README.md```所示中的commit id对应的llvm-project版本）
->
-> 假设安装目录为：```/Users/chenglong/workspace/Deps/llvm-project/install```
->
-> ----
->
-> **README.md**: https://github.com/triton-lang/triton-cpu/blob/main/README.md
->
-> ##### Building with a custom LLVM
->
-> Triton uses LLVM to generate code for GPUs and CPUs.  Normally, the Triton build
-> downloads a prebuilt LLVM, but you can also build LLVM from source and use that.
->
-> LLVM does not have a stable API, so the Triton build will not work at an
-> arbitrary LLVM version.
->
-> 1. Find the version of LLVM that Triton builds against.  Check
->    `cmake/llvm-hash.txt` to see the current version. For example, if it says:
->        49af6502c6dcb4a7f7520178bd14df396f78240c
->
-> This means that the version of Triton you have builds against [LLVM](https://github.com/llvm/llvm-project) 49af6502.
->
-> 2.`git checkout` LLVM at this revision. Optionally, make additional modifications to LLVM.
-
-```bash
-git clone https://github.com/llvm/llvm-project.git
-cd llvm-project
-git checkout adba14acea99cc6a17d837763a3248c9d4a2fadf
-git switch -c LLVM4Triton
-mkdir build
-mkdir install
-cd build
-cmake -G Ninja -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_ASSERTIONS=ON ../llvm -DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra;mlir;llvm;lld" -DLLVM_TARGETS_TO_BUILD="AArch64" -DCMAKE_INSTALL_PREFIX=/Users/chenglong/workspace/Deps/llvm-project/install -DCMAKE_OSX_SYSROOT=$(xcrun --show-sdk-path)
-ninja -j8
-ninja -j8 install
-```
-
-#### 2.2.2 设置环境变量
-
-```bash
-source set_env.sh
-```
-
-其中```set_env.sh```为： 
-
-```bash
-#!/bin/bash
-
-# LLVM & Clang 环境变量配置 
-export SDKROOT=$(xcrun --show-sdk-path)
-
-# 如果使用 Homebrew 安装的 LLVM
-#export PATH="/usr/local/opt/llvm/bin:$PATH"
-#export LDFLAGS="-L/usr/local/opt/llvm/lib -Wl,-rpath,/usr/local/opt/llvm/lib"
-#export CPPFLAGS="-I/usr/local/opt/llvm/include"
-
-# 如果手动编译安装 LLVM
-export LLVM_HOME=/Users/chenglong/workspace/Deps/llvm-project/install
-export PATH=$LLVM_HOME/bin:$PATH
-export LD_LIBRARY_PATH=$LLVM_HOME/lib:$LD_LIBRARY_PATH
-```
-
-测试安装是否成功，编译并运行下面代码：
-
-```c++
-// test.cpp
-#include <iostream>
-using namespace std;
-
-int main(){
-    cout << "Hello World!" << endl;
-    return 0;
-}
-```
-
-编译并运行：
-
-```bash
-(LLVM_MLIR_py310) chenglong@chenglongs-MacBook-Pro Deps % clang++ -o test.exe test.cpp
-(LLVM_MLIR_py310) chenglong@chenglongs-MacBook-Pro Deps % ./test.exe                  
-Hello World!
-```
-
-> **注意**: 以上```SDKROOT```如果不设置，则会导致编译出现如下错误，这是因为从源码安装的llvm找不到相关的系统库（Mac电脑不会默认加载相关的系统库，需要手动设置）
->
-> ```BASH
-> (LLVM_MLIR_py310) chenglong@chenglongs-MacBook-Pro Deps % clang++ -o test.exe test.cpp
-> test.cpp:1:10: fatal error: 'iostream' file not found
->     1 | #include <iostream>
->       |          ^~~~~~~~~~
-> 1 error generated.
-> ```
->
-> 
-
-#### 2.2.3 安装```Triton-CPU``` （源码安装） - 失败
-
-```bash
-git clone https://github.com/triton-lang/triton-cpu.git
-cd triton-cpu
-LLVM_INCLUDE_DIRS=$LLVM_HOME/include LLVM_LIBRARY_DIR=$LLVM_HOME/lib LLVM_SYSPATH=$LLVM_HOME pip install -e python
-```
-
-\* **当前安装失败**，```triton```和```triton-cpu```均尝试过。
-
----
 
 ## **3. 参考资料**
 
