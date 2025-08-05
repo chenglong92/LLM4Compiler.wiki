@@ -8,3 +8,22 @@
 <img width="509" height="470" alt="image" src="https://github.com/user-attachments/assets/9e8b6e0f-731d-4ef6-9e88-4c90d79e2254" />
 
 在对激活进行量化时，采用FP8量化MSE误差比INT8低，而对weight量化时，则采用INT8量化MSE误差比FP8低。
+
+### 2. "Large Language Models (LLMs): Quantization", 2025
+
+<img width="547" height="311" alt="image" src="https://github.com/user-attachments/assets/8eae9fd1-62e1-484d-b865-4c7be3289cbb" />
+
+QAT VERSUS PQT
+
+<img width="952" height="652" alt="image" src="https://github.com/user-attachments/assets/4adb59e1-4430-41f5-bef0-f54a329bf7e1" />
+
+Transformer模型的量化精度示例（mixed-precision）
+
+<img width="438" height="367" alt="image" src="https://github.com/user-attachments/assets/4a461fe2-95cf-4b0b-9f20-d0abdd34d1e2" />
+
+Quantization分为```per-tensor```, ```per-group```, ```per-token```和```per-channel```四级量化粒度，其中：
+* ```per-tensor```: 直接对整个tensor如activation - $\mathbf{X}$或者 weight - $\mathbf{W}$采用相同的Quantization parameters($S$, $Z$); - 实现简单；
+* ```per-group```: 选择整个tensor的一定范围的行或者列为一组，分别采用相同的Quantization parameters;
+* ```per-token```: 每一个token为单位，针对activation的每一行选择相同的Quantization parameters；
+* ```per-channel```: 每一个channel为单位，针对weight的每列选择相同的Quantization parameters.
+其中AWQ主要是针对```per-token```和```per-channel```开展。
