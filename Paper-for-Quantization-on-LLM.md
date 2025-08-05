@@ -27,3 +27,30 @@ Quantization分为```per-tensor```, ```per-group```, ```per-token```和```per-ch
 * ```per-token```: 每一个token为单位，针对activation的每一行选择相同的Quantization parameters；
 * ```per-channel```: 每一个channel为单位，针对weight的每列选择相同的Quantization parameters.
 其中AWQ主要是针对```per-token```和```per-channel```开展。
+
+
+**（1）GPTQ(Gradient Post-Training Quantization)**
+```Targets```: **Floating-point** weight parameters -> quantized **intergers**.
+```Method Procedures```: 
+ * (a) Cholesky decomposition of the Hessian inverse matrix;  (通过评估模型输出对weight变化的敏感度指导量化设计)
+ * (b) batched weight matrix columns; 
+ * (c) for each column: 
+   * (c1) 将floating-point value - $w_{fp}$转换成低精度整数$w_{int}$；
+   * (c2) 计算quantization error - $err = |w_{fp} - w_{int}|$； 
+   * (c3) 在当前block内考虑以上err更新weight；
+ * (d) 进一步更新剩余weights，进行精度补偿，通过iterative process保证整个weight matrix获得高精度更新 
+<img width="483" height="332" alt="image" src="https://github.com/user-attachments/assets/3574ec1e-b680-4e1f-8020-6d1552168c01" />
+<img width="483" height="332" alt="image" src="https://github.com/user-attachments/assets/ecf94702-879f-4e21-87ee-59c7ea79fdb2" />
+<img width="478" height="546" alt="image" src="https://github.com/user-attachments/assets/2fa25dcc-3e23-4aae-a19c-c35433c3305f" />
+
+**（2）AWQ（Activation-aware Weight Quantization）**
+<img width="497" height="264" alt="image" src="https://github.com/user-attachments/assets/1de05b86-60c1-4d17-b912-286693336115" />
+<img width="473" height="481" alt="image" src="https://github.com/user-attachments/assets/49118c97-85ab-488f-bf17-db6cbb6ef1b6" />
+
+
+**（3）SmoothQuant**
+```target```: 聚焦解决activation的wide dynamic range.
+<img width="463" height="438" alt="image" src="https://github.com/user-attachments/assets/150e979b-cfc1-4da6-96ef-a1b43b80b5d4" />
+
+**（4）Block Quant**
+
